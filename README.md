@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dhruva (ధ్రువ) — The star that guides you home
 
-## Getting Started
+An e-commerce platform for a Seattle small business importing authentic Indian
+clothing and fabrics directly from stores and artisans across India — with
+**full transparency**: every product shows where in India it was made, the
+story of the workshop that made it, its journey to Seattle, and an honest
+split of where your money goes.
 
-First, run the development server:
+## Mission
+
+> Every thread has a home. We bring authentic Indian craftsmanship from the
+> streets of India to Seattle — with full transparency about where each piece
+> comes from, who made it, and what they were paid.
+
+## Features
+
+- **Catalog & browsing** — sarees, kurtas, lehengas, dupattas, and fabrics by
+  the yard, with search and filters (region, fabric, craft technique, price).
+- **Provenance map** — a stylized map of India on every product page pinning
+  the real coordinates of the source workshop, with its story.
+- **Transparency** — per-product supply-chain journey, a published cost split
+  (artisan / logistics / margin), and an "Our Sources" page listing every
+  partner workshop.
+- **Authentication** — email + password (bcrypt-hashed) and optional Google
+  sign-in, with order history per account.
+- **Cart & checkout** — persistent cart, Stripe Checkout (cards, Apple Pay,
+  Google Pay), and a mock checkout fallback for local demos without keys.
+- **PWA** — web app manifest so the site installs to the home screen on iOS
+  and Android (see "Mobile apps" below).
+
+## Stack
+
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Prisma + SQLite
+(Postgres-ready) · NextAuth v5 · Stripe · Zod
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env        # already populated for local dev
+npm run db:setup            # migrate + seed (~20 products, 8 sources)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Demo account:** `demo@dhruva.shop` / `dhruva-demo-1`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Without Stripe keys, checkout uses a built-in mock that records the order
+exactly as a paid order would be — the full flow is testable end to end.
 
-## Learn More
+## Going live
 
-To learn more about Next.js, take a look at the following resources:
+### 1. Database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Switch `prisma/schema.prisma` datasource to `postgresql`, set `DATABASE_URL`
+to your Postgres connection string, then `npx prisma migrate deploy` and
+`npm run seed`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Auth
 
-## Deploy on Vercel
+- Set `AUTH_SECRET` to a fresh value: `openssl rand -base64 32`.
+- For Google sign-in, create OAuth credentials at
+  https://console.cloud.google.com/apis/credentials with redirect URI
+  `https://yourdomain.com/api/auth/callback/google`, then set
+  `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. The Google button appears
+  automatically once both are set.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Stripe (test → live)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create an account at https://dashboard.stripe.com.
+2. **Test mode first:** copy the *test* secret key (`sk_test_...`) into
+   `STRIPE_SECRET_KEY`. Checkout now redirects to real Stripe Checkout; pay
+   with test card `4242 4242 4242 4242`, any future expiry, any CVC.
+3. **Go live:** complete Stripe business verification, then replace with the
+   *live* key (`sk_live_...`). Register your domain under Stripe → Settings →
+   Payment method domains to enable **Apple Pay / Google Pay** (they appear
+   automatically in Checkout on supported devices).
+4. For production robustness, add a [Stripe webhook](https://docs.stripe.com/webhooks)
+   for `checkout.session.completed` as a fallback to the success-page
+   verification.
+
+### 4. Deploy
+
+Any Node host works. For Vercel: push to GitHub, import the repo, set the
+environment variables from `.env.example`, done. Set `NEXT_PUBLIC_SITE_URL`
+to your production URL.
+
+## Mobile apps (iOS / Android)
+
+Two paths, in order of effort:
+
+1. **PWA (included)** — the manifest + responsive mobile-first design mean
+   users can "Add to Home Screen" on iOS Safari and Android Chrome and get an
+   app-like, standalone-window experience today.
+2. **Store-listed native apps** — wrap this same site with
+   [Capacitor](https://capacitorjs.com) (`@capacitor/ios`,
+   `@capacitor/android`) to publish to the App Store / Play Store without a
+   second codebase. When ready for fully native UI, a React Native (Expo) app
+   can reuse this project's API routes as its backend.
+
+## Security
+
+- Passwords hashed with bcrypt (cost 12); sessions are httpOnly JWT cookies
+  via NextAuth.
+- All API input validated with Zod; checkout prices are always re-read from
+  the database, never trusted from the client.
+- Orders are only readable by their owner; Stripe sessions are verified
+  server-side and recorded idempotently.
+- Strict security headers (CSP, HSTS, X-Frame-Options DENY, nosniff) on every
+  response; no secrets in the repo — everything comes from environment
+  variables.
+- Login/registration redirect targets are restricted to same-site paths.
+
+## Project structure
+
+```
+prisma/            schema + seed (8 real craft-region sources, 20 products)
+src/lib/           prisma client, auth config, cart context, formatting
+src/components/    header, footer, product art, India map, transparency UI
+src/app/           routes: / /shop /product/[slug] /sources /cart
+                   /checkout/success /login /register /account
+src/app/api/       auth, register, checkout endpoints
+```

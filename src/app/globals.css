@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Dhruva palette — warm Indian tones */
+  --maroon: #6d1a2d;
+  --maroon-deep: #4e1120;
+  --marigold: #f0a202;
+  --turmeric: #c97b0a;
+  --peacock: #0f766e;
+  --peacock-deep: #0b524c;
+  --cream: #faf5ec;
+  --sand: #f3ead9;
+  --ink: #33201a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-marigold: var(--marigold);
+  --color-turmeric: var(--turmeric);
+  --color-peacock: var(--peacock);
+  --color-peacock-deep: var(--peacock-deep);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Subtle block-print style repeating texture for hero/footer bands */
+.motif-band {
+  background-image: radial-gradient(circle at 12px 12px, rgba(240, 162, 2, 0.14) 3px, transparent 3px),
+    radial-gradient(circle at 36px 36px, rgba(250, 245, 236, 0.1) 3px, transparent 3px);
+  background-size: 48px 48px;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--marigold);
+  outline-offset: 2px;
 }

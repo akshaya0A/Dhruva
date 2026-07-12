@@ -1,0 +1,17 @@
+{
+  "name": "Dhruva — Authentic Indian Clothing & Fabrics",
+  "short_name": "Dhruva",
+  "description": "Authentic Indian craftsmanship, brought to Seattle with full transparency.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf5ec",
+  "theme_color": "#6d1a2d",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

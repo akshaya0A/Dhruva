@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// SQLite for local development. For production, switch provider to
+// "postgresql" and set DATABASE_URL accordingly (see README).
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String?
+  image        String?
+  createdAt    DateTime @default(now())
+  orders       Order[]
+}
+
+// A partner store or artisan cooperative in India.
+model Source {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  city      String
+  state     String
+  lat       Float
+  lng       Float
+  story     String
+  craft     String
+  since     Int
+  products  Product[]
+}
+
+model Product {
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  name          String
+  category      String // saree | kurta | lehenga | fabric | dupatta
+  fabric        String
+  technique     String
+  region        String
+  priceCents    Int
+  description   String
+  journey       String // JSON: supply-chain steps
+  costBreakdown String // JSON: artisan/shipping/margin shares
+  imageHue      Int // deterministic placeholder art hue
+  motif         String // paisley | blockprint | ikat | temple | bandhani
+  inStock       Int         @default(10)
+  createdAt     DateTime    @default(now())
+  source        Source      @relation(fields: [sourceId], references: [id])
+  sourceId      String
+  orderItems    OrderItem[]
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  user        User        @relation(fields: [userId], references: [id])
+  userId      String
+  status      String      @default("paid") // paid | shipped | delivered
+  totalCents  Int
+  stripeId    String?
+  createdAt   DateTime    @default(now())
+  items       OrderItem[]
+}
+
+model OrderItem {
+  id         String  @id @default(cuid())
+  order      Order   @relation(fields: [orderId], references: [id])
+  orderId    String
+  product    Product @relation(fields: [productId], references: [id])
+  productId  String
+  quantity   Int
+  priceCents Int // unit price at time of purchase
+}
