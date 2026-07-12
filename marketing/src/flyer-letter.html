@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<style>
+  body { width: 850px; height: 1100px; background: var(--cream); display: flex; flex-direction: column; }
+  .hero { background: var(--maroon); color: var(--cream); text-align: center; padding: 38px 60px 34px; position: relative; }
+  .brandrow { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 18px; }
+  .brandrow b { font-size: 44px; font-weight: 900; color: var(--cream); letter-spacing: 1px; }
+  .brandrow small { display: block; font-size: 12.5px; letter-spacing: 3px; color: var(--marigold); font-weight: 600; }
+  h1 { font-size: 54px; font-weight: 900; line-height: 1.08; }
+  h1 em { font-style: italic; color: var(--marigold); }
+  .hero p { margin-top: 14px; font-size: 17px; line-height: 1.5; color: rgba(250,245,236,.88); max-width: 620px; margin-left: auto; margin-right: auto; font-weight: 500; }
+  .ribbon { background: var(--marigold); color: var(--maroon-deep); text-align: center; font-weight: 800; font-size: 19px; letter-spacing: 4px; padding: 13px; }
+  .cols { display: flex; gap: 26px; padding: 30px 56px 22px; }
+  .col { flex: 1; text-align: center; }
+  .col .ic { width: 72px; height: 72px; border-radius: 50%; background: var(--sand); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 32px; }
+  .col h3 { font-size: 21px; color: var(--maroon); font-weight: 800; margin-bottom: 9px; }
+  .col p { font-size: 14.5px; line-height: 1.55; color: rgba(51,32,26,.78); font-weight: 500; }
+  .stripe { display: flex; height: 54px; }
+  .stripe div { flex: 1; }
+  .bottom { flex: 1; display: flex; align-items: center; gap: 36px; padding: 22px 60px; min-height: 0; }
+  .bottom .map svg { display: block; }
+  .bottom .txt h2 { font-size: 30px; color: var(--maroon); font-weight: 900; line-height: 1.15; margin-bottom: 10px; }
+  .bottom .txt p { font-size: 15px; line-height: 1.55; color: rgba(51,32,26,.8); font-weight: 500; }
+  .foot { background: var(--maroon-deep); color: var(--cream); display: flex; justify-content: space-between; align-items: center; padding: 24px 60px; }
+  .foot .url { font-size: 26px; font-weight: 800; color: var(--marigold); }
+  .foot .addr { font-size: 14px; color: rgba(250,245,236,.75); text-align: right; line-height: 1.5; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="hero motif-band">
+    <div class="brandrow">
+      <svg viewBox="0 0 300 300" width="64" height="64">
+        <g transform="translate(150 152) rotate(33) scale(0.92 1.08)">
+          <path d="M0,-95 C-18,-100 -30,-88 -32,-70 C-20,-72 -8,-78 0,-78 Z" fill="#F2B33D"/>
+          <path d="M0,-72 C-24,-74 -40,-58 -42,-36 C-26,-42 -10,-52 0,-52 Z" fill="#EC8843"/>
+          <path d="M0,-48 C-28,-46 -48,-26 -50,-2 C-32,-12 -12,-26 0,-26 Z" fill="#F2B33D"/>
+          <path d="M0,-20 C-30,-14 -52,8 -54,34 C-34,22 -12,2 0,2 Z" fill="#E57C3B"/>
+          <path d="M0,6 C-30,16 -50,42 -50,66 C-32,52 -12,30 0,28 Z" fill="#F2B33D"/>
+          <path d="M0,-128 C18,-134 38,-122 44,-100 C48,-80 36,-64 18,-58 C8,-56 2,-60 0,-64 Z" fill="#2E7E8F"/>
+          <path d="M0,-62 C22,-58 40,-44 42,-22 C30,-24 12,-30 0,-34 Z" fill="#205F6E"/>
+          <path d="M0,-32 C24,-26 44,-10 44,14 C30,8 10,-2 0,-4 Z" fill="#BF6153"/>
+          <path d="M0,-2 C22,6 40,22 40,44 C26,36 8,24 0,22 Z" fill="#9C5B36"/>
+          <path d="M0,24 C20,32 36,48 34,68 C22,60 6,48 0,46 Z" fill="#B14B41"/>
+          <path d="M0,-126 C4,-60 2,10 -2,66" stroke="#6d1a2d" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M-2,66 C-6,95 -12,112 -22,126" stroke="#F2B33D" stroke-width="7" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+      <div style="text-align:left">
+        <b class="serif">Dhruva</b>
+        <small>ధ్రువ · THE STAR THAT GUIDES YOU HOME</small>
+      </div>
+    </div>
+    <h1 class="serif">Every thread<br>has a <em>home.</em></h1>
+    <p>Authentic Indian sarees, kurtas, lehengas, dupattas &amp; handloom fabric — imported directly from artisan workshops across India to Seattle.</p>
+  </div>
+
+  <div class="ribbon">NOW OPEN ONLINE · DHRUVA.SHOP</div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="ic">📍</div>
+      <h3>A pin on the map</h3>
+      <p>Every piece shows the exact town in India it came from — and the story of the workshop that made it.</p>
+    </div>
+    <div class="col">
+      <div class="ic">🧵</div>
+      <h3>The full journey</h3>
+      <p>From the artisan's loom to your door — every step of the supply chain, spelled out on every product.</p>
+    </div>
+    <div class="col">
+      <div class="ic">🪙</div>
+      <h3>An honest price split</h3>
+      <p>We publish what the artisan was paid, what shipping cost, and what we keep. On every single item.</p>
+    </div>
+  </div>
+
+  <div class="stripe">
+    <div style="background:var(--maroon)"></div>
+    <div style="background:var(--marigold)"></div>
+    <div style="background:var(--peacock)"></div>
+    <div style="background:var(--turmeric)"></div>
+    <div style="background:var(--maroon-deep)"></div>
+  </div>
+
+  <div class="bottom">
+    <div class="map">
+      <svg viewBox="0 0 315 310" width="205" height="202">
+        <path d="M100,5 L65,30 L70,50 L45,80 L25,115 L12,138 L32,148 L20,157 L50,168 L58,185 L65,215 L79,246 L92,275 L105,294 L128,272 L133,244 L132,217 L153,198 L180,177 L200,159 L210,155 L214,140 L220,118 L240,110 L265,102 L300,90 L292,115 L280,140 L272,152 L260,138 L250,124 L238,120 L226,114 L200,100 L170,92 L140,80 L118,62 L108,35 Z" fill="#f3ead9" stroke="#c97b0a" stroke-width="2.5"/>
+        <g fill="#6d1a2d" stroke="#faf5ec" stroke-width="1.6">
+          <circle cx="159.7" cy="121.8" r="5.5"/><circle cx="127" cy="246.7" r="5.5"/>
+          <circle cx="119.9" cy="201.5" r="5.5"/><circle cx="111.4" cy="127.8" r="5.5"/>
+          <circle cx="26.7" cy="142.6" r="5.5"/><circle cx="87.9" cy="105.9" r="5.5"/>
+          <circle cx="127" cy="237.5" r="5.5"/><circle cx="139.5" cy="106.5" r="5.5"/>
+        </g>
+      </svg>
+    </div>
+    <div class="txt">
+      <h2 class="serif">8 partner workshops. Zero middlemen.</h2>
+      <p>Banarasi silk from Varanasi. Kanjivarams from Kanchipuram. Ikat, bandhani, block prints, kalamkari, chikankari &amp; Chanderi. Every workshop is named on our website — because you deserve to know whose hands made what you wear.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="url">dhruva.shop</div>
+    <div class="addr">Dhruva LLC · Seattle, Washington<br>@dhruva.shop on Instagram</div>
+  </div>
+</body>
+</html>

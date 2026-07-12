@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<style>
+  body {
+    width: 1080px; height: 1080px;
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 110px; position: relative;
+  }
+  .kicker { font-size: 30px; font-weight: 700; letter-spacing: 7px; color: var(--peacock-deep); }
+  h1 { font-size: 104px; font-weight: 900; color: var(--maroon); line-height: 1.05; margin: 26px 0 18px; }
+  p.sub { font-size: 38px; color: rgba(51,32,26,.8); margin-bottom: 56px; font-weight: 500; }
+  body { padding-bottom: 220px; }
+  .bar { display: flex; height: 84px; border-radius: 999px; overflow: hidden; box-shadow: 0 10px 40px rgba(78,17,32,.18); }
+  .bar div { height: 100%; }
+  .legend { margin-top: 56px; display: flex; flex-direction: column; gap: 30px; }
+  .row { display: flex; align-items: center; justify-content: space-between; font-size: 34px; white-space: nowrap; }
+  .row .l { display: flex; align-items: center; gap: 22px; font-weight: 600; }
+  .chip { width: 34px; height: 34px; border-radius: 10px; }
+  .row .v { font-weight: 800; color: var(--maroon-deep); }
+  .row .v small { font-weight: 500; color: rgba(51,32,26,.55); font-size: 30px; }
+  .foot { position: absolute; bottom: 64px; left: 110px; right: 110px; display: flex; justify-content: space-between; align-items: baseline; border-top: 3px solid rgba(201,123,10,.3); padding-top: 30px; }
+  .foot b { font-size: 32px; color: var(--maroon); letter-spacing: 1px; }
+  .foot span { font-size: 28px; color: rgba(51,32,26,.6); }
+</style>
+</head>
+<body class="motif-band-light">
+  <div class="kicker">RADICAL TRANSPARENCY</div>
+  <h1 class="serif">Where your<br>$349 goes.</h1>
+  <p class="sub">One handwoven Kanjivaram saree. Zero secrets.</p>
+
+  <div class="bar">
+    <div style="width:55%;background:var(--peacock)"></div>
+    <div style="width:18%;background:var(--turmeric)"></div>
+    <div style="width:27%;background:var(--maroon)"></div>
+  </div>
+
+  <div class="legend">
+    <div class="row">
+      <div class="l"><span class="chip" style="background:var(--peacock)"></span>To the artisan &amp; workshop</div>
+      <div class="v">$191.95 <small>(55%)</small></div>
+    </div>
+    <div class="row">
+      <div class="l"><span class="chip" style="background:var(--turmeric)"></span>Shipping, customs &amp; insurance</div>
+      <div class="v">$62.82 <small>(18%)</small></div>
+    </div>
+    <div class="row">
+      <div class="l"><span class="chip" style="background:var(--maroon)"></span>Dhruva — our work &amp; margin</div>
+      <div class="v">$94.23 <small>(27%)</small></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>We publish this split on every single item.</b>
+    <span>dhruva.shop</span>
+  </div>
+</body>
+</html>

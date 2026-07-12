@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<style>
+  body { width: 1080px; height: 1080px; display: flex; background: var(--cream); }
+  .art { width: 460px; height: 1080px; position: relative; overflow: hidden; }
+  .art svg { display: block; }
+  .tag {
+    position: absolute; top: 48px; left: 48px;
+    background: var(--maroon); color: var(--cream);
+    font-size: 26px; font-weight: 700; letter-spacing: 3px;
+    padding: 14px 30px; border-radius: 999px;
+  }
+  .info { flex: 1; padding: 84px 72px 64px; display: flex; flex-direction: column; }
+  .kicker { font-size: 25px; font-weight: 700; letter-spacing: 6px; color: var(--peacock-deep); margin-bottom: 22px; }
+  h1 { font-size: 62px; font-weight: 900; color: var(--maroon); line-height: 1.08; }
+  .price { font-size: 50px; font-weight: 800; color: var(--maroon-deep); margin: 26px 0; }
+  p.desc { font-size: 29px; line-height: 1.5; color: rgba(51,32,26,.82); font-weight: 500; }
+  .origin { margin-top: 44px; display: flex; gap: 28px; align-items: center; background: var(--sand); border-radius: 28px; padding: 32px; }
+  .origin svg { flex-shrink: 0; }
+  .origin p { font-size: 26px; line-height: 1.45; color: var(--ink); font-weight: 700; }
+  .origin p small { display: block; font-weight: 500; color: rgba(51,32,26,.65); margin-top: 8px; font-size: 23px; line-height: 1.45; }
+  .foot { margin-top: auto; font-size: 27px; color: rgba(51,32,26,.6); }
+  .foot b { color: var(--maroon); }
+</style>
+</head>
+<body>
+  <div class="art">
+    <svg viewBox="0 0 200 470" width="460" height="1080" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="470" fill="hsl(40 48% 88%)"/>
+      <g>
+        <!-- temple border bands -->
+        <g transform="translate(0,30)">
+          <rect x="0" y="18" width="200" height="4" fill="hsl(40 60% 32%)"/>
+          <path d="M0 18 l15 -22 l15 22 Z M30 18 l15 -22 l15 22 Z M60 18 l15 -22 l15 22 Z M90 18 l15 -22 l15 22 Z M120 18 l15 -22 l15 22 Z M150 18 l15 -22 l15 22 Z M180 18 l15 -22 l15 22 Z" fill="hsl(40 60% 32%)"/>
+          <circle cx="15" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="45" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="75" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="105" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="135" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="165" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="195" cy="32" r="3.4" fill="hsl(200 50% 45%)"/>
+        </g>
+        <g transform="translate(0,120)">
+          <rect x="0" y="18" width="200" height="4" fill="hsl(40 55% 52%)"/>
+          <path d="M0 18 l15 -22 l15 22 Z M30 18 l15 -22 l15 22 Z M60 18 l15 -22 l15 22 Z M90 18 l15 -22 l15 22 Z M120 18 l15 -22 l15 22 Z M150 18 l15 -22 l15 22 Z M180 18 l15 -22 l15 22 Z" fill="hsl(40 55% 52%)"/>
+        </g>
+        <g transform="translate(0,210)">
+          <rect x="0" y="18" width="200" height="4" fill="hsl(40 60% 32%)"/>
+          <path d="M0 18 l15 -22 l15 22 Z M30 18 l15 -22 l15 22 Z M60 18 l15 -22 l15 22 Z M90 18 l15 -22 l15 22 Z M120 18 l15 -22 l15 22 Z M150 18 l15 -22 l15 22 Z M180 18 l15 -22 l15 22 Z" fill="hsl(40 60% 32%)"/>
+          <circle cx="15" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="45" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="75" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="105" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="135" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="165" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="195" cy="32" r="3.4" fill="hsl(200 50% 45%)"/>
+        </g>
+        <g transform="translate(0,300)">
+          <rect x="0" y="18" width="200" height="4" fill="hsl(40 55% 52%)"/>
+          <path d="M0 18 l15 -22 l15 22 Z M30 18 l15 -22 l15 22 Z M60 18 l15 -22 l15 22 Z M90 18 l15 -22 l15 22 Z M120 18 l15 -22 l15 22 Z M150 18 l15 -22 l15 22 Z M180 18 l15 -22 l15 22 Z" fill="hsl(40 55% 52%)"/>
+        </g>
+        <g transform="translate(0,390)">
+          <rect x="0" y="18" width="200" height="4" fill="hsl(40 60% 32%)"/>
+          <path d="M0 18 l15 -22 l15 22 Z M30 18 l15 -22 l15 22 Z M60 18 l15 -22 l15 22 Z M90 18 l15 -22 l15 22 Z M120 18 l15 -22 l15 22 Z M150 18 l15 -22 l15 22 Z M180 18 l15 -22 l15 22 Z" fill="hsl(40 60% 32%)"/>
+          <circle cx="15" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="45" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="75" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="105" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="135" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="165" cy="32" r="3.4" fill="hsl(200 50% 45%)"/><circle cx="195" cy="32" r="3.4" fill="hsl(200 50% 45%)"/>
+        </g>
+      </g>
+    </svg>
+    <div class="tag">NEW ARRIVAL</div>
+  </div>
+  <div class="info">
+    <div class="kicker">LOOM TO SEATTLE</div>
+    <h1 class="serif">Kanjivaram Silk Saree — Marigold</h1>
+    <div class="price">$349</div>
+    <p class="desc">Pure mulberry silk with a hand-interlocked korvai temple border. Twelve days on the loom — you can count the days in the weave.</p>
+    <div class="origin">
+      <svg viewBox="0 0 315 310" width="170" height="167">
+        <path d="M100,5 L65,30 L70,50 L45,80 L25,115 L12,138 L32,148 L20,157 L50,168 L58,185 L65,215 L79,246 L92,275 L105,294 L128,272 L133,244 L132,217 L153,198 L180,177 L200,159 L210,155 L214,140 L220,118 L240,110 L265,102 L300,90 L292,115 L280,140 L272,152 L260,138 L250,124 L238,120 L226,114 L200,100 L170,92 L140,80 L118,62 L108,35 Z" fill="#fff" stroke="#c97b0a" stroke-width="4"/>
+        <circle cx="127" cy="246.7" r="18" fill="#6d1a2d" opacity=".25"/>
+        <circle cx="127" cy="246.7" r="9" fill="#6d1a2d" stroke="#faf5ec" stroke-width="3"/>
+      </svg>
+      <p>Woven in Kanchipuram,<br>Tamil Nadu<small>by Kanchi Heritage Looms<br>partners since 1978</small></p>
+    </div>
+    <div class="foot">meet the loom it came from → <b>dhruva.shop</b></div>
+  </div>
+</body>
+</html>

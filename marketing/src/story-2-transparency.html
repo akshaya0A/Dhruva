@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<style>
+  body {
+    width: 1080px; height: 1920px;
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 130px 100px; position: relative;
+  }
+  .kicker { font-size: 32px; font-weight: 700; letter-spacing: 8px; color: var(--peacock-deep); }
+  h1 { font-size: 118px; font-weight: 900; color: var(--maroon); line-height: 1.07; margin: 36px 0; }
+  h1 em { font-style: italic; color: var(--peacock-deep); }
+  p.sub { font-size: 44px; line-height: 1.5; color: rgba(51,32,26,.82); font-weight: 500; margin-bottom: 90px; }
+  .card { background: #fff; border: 3px solid rgba(201,123,10,.25); border-radius: 40px; padding: 64px; box-shadow: 0 18px 60px rgba(78,17,32,.10); }
+  .card h2 { font-size: 44px; color: var(--maroon); margin-bottom: 44px; font-weight: 800; }
+  .bar { display: flex; height: 66px; border-radius: 999px; overflow: hidden; }
+  .legend { margin-top: 44px; display: flex; flex-direction: column; gap: 26px; }
+  .row { display: flex; align-items: center; justify-content: space-between; font-size: 33px; }
+  .row .l { display: flex; align-items: center; gap: 18px; font-weight: 600; }
+  .chip { width: 28px; height: 28px; border-radius: 9px; }
+  .row .v { font-weight: 800; color: var(--maroon-deep); }
+  .cta { position: absolute; bottom: 150px; left: 0; right: 0; text-align: center; }
+  .cta p { font-size: 38px; font-weight: 700; color: var(--maroon); }
+  .cta small { display: block; margin-top: 14px; font-size: 30px; color: rgba(51,32,26,.6); font-weight: 500; }
+</style>
+</head>
+<body class="motif-band-light">
+  <div class="kicker">NO FINE PRINT. EVER.</div>
+  <h1 class="serif">We show you what the artisan was <em>paid.</em></h1>
+  <p class="sub">On every product page. For every single item we sell.</p>
+
+  <div class="card">
+    <h2>Kanjivaram silk saree — $349</h2>
+    <div class="bar">
+      <div style="width:55%;background:var(--peacock)"></div>
+      <div style="width:18%;background:var(--turmeric)"></div>
+      <div style="width:27%;background:var(--maroon)"></div>
+    </div>
+    <div class="legend">
+      <div class="row">
+        <div class="l"><span class="chip" style="background:var(--peacock)"></span>Artisan &amp; workshop</div>
+        <div class="v">$191.95</div>
+      </div>
+      <div class="row">
+        <div class="l"><span class="chip" style="background:var(--turmeric)"></span>Shipping &amp; customs</div>
+        <div class="v">$62.82</div>
+      </div>
+      <div class="row">
+        <div class="l"><span class="chip" style="background:var(--maroon)"></span>Dhruva</div>
+        <div class="v">$94.23</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <p>see the split on anything we sell ↗</p>
+    <small>dhruva.shop · Seattle</small>
+  </div>
+</body>
+</html>
