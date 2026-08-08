@@ -42,7 +42,7 @@ a free hosted one (Neon, Supabase) and use its connection string.
 
 ```bash
 npm install
-cp .env.example .env        # then paste your DATABASE_URL into it
+cp .env.example .env        # then set DATABASE_URL and AUTH_SECRET in it
 npm run db:setup            # migrate + seed (~20 products, 8 sources)
 npm run dev
 ```
