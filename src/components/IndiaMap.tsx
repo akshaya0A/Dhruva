@@ -1,20 +1,10 @@
 import Link from "next/link";
 
-// Outline of India, traced from real coastline and border coordinates and run
-// through the same equirectangular projection as the pins below, so the shape
-// and the workshop markers stay in agreement.
-const INDIA_PATH =
-  "M100,5 L93,16 L108,20 L119,31 L131,30 L124,49 L117,62 L140,73 " +
-  "L155,72 L170,82 L190,94 L211,96 L219,102 L221,107 L250,100 L270,99 " +
-  "L284,95 L295,81 L304,92 L299,102 L303,110 L295,120 L281,135 L275,145 " +
-  "L264,153 L256,156 L253,145 L244,138 L242,126 L230,123 L227,114 L215,110 " +
-  "L211,123 L217,132 L210,143 L219,155 L200,160 L199,165 L195,174 L181,180 " +
-  "L173,186 L163,194 L153,205 L142,212 L139,218 L132,225 L131,240 L128,255 " +
-  "L125,266 L119,282 L112,287 L105,294 L100,292 L95,285 L90,275 L88,263 " +
-  "L78,246 L71,227 L65,215 L60,197 L58,184 L57,170 L56,158 L59,152 " +
-  "L52,158 L40,167 L30,167 L21,154 L28,149 L33,145 L19,139 L12,136 " +
-  "L18,132 L30,132 L36,118 L40,97 L59,95 L64,76 L76,65 L75,50 " +
-  "L83,35 L70,28 L69,20 L85,8 Z";
+// Real Natural Earth coastline data, not a hand-drawn approximation. If the
+// shape ever needs regenerating, rerun the extraction described at the top of
+// indiaOutline.ts — do not hand-edit the coordinates, and keep the projection
+// in sync with project() below or the pins will drift off the map.
+import { INDIA_PATH } from "./indiaOutline";
 
 export function project(lat: number, lng: number): { x: number; y: number } {
   return { x: (lng - 67) * 10, y: (37.5 - lat) * 10 };
@@ -34,6 +24,42 @@ type Props = {
   showLabels?: boolean;
 };
 
+const LABEL_GAP = 12; // minimum vertical clearance between two labels
+const LABEL_DX = 9; // gap between a pin and the start of its label
+const CHAR_W = 5.6; // approximate advance width at fontSize 11
+
+// Pins sit exactly where their coordinates put them, but labels for nearby
+// workshops (Srikalahasti and Kanchipuram are barely a degree apart) would
+// collide. Walk top to bottom and nudge a label down only when it actually
+// clashes with one already placed — two labels at the same latitude but on
+// opposite sides of the country do not, so they should not be moved.
+function layout(pins: MapPin[], showLabels: boolean) {
+  const placed = pins
+    .map((pin) => ({ pin, ...project(pin.lat, pin.lng) }))
+    .sort((a, b) => a.y - b.y);
+
+  const done: { left: number; right: number; labelY: number }[] = [];
+  return placed.map((p) => {
+    if (!showLabels) return { ...p, labelY: p.y + 4 };
+
+    const left = p.x + LABEL_DX;
+    const right = left + p.pin.name.length * CHAR_W;
+    let labelY = p.y + 4;
+    for (const other of done) {
+      const overlapsX = left < other.right && right > other.left;
+      if (overlapsX && Math.abs(labelY - other.labelY) < LABEL_GAP) {
+        labelY = other.labelY + LABEL_GAP;
+      }
+    }
+    done.push({ left, right, labelY });
+    return { ...p, labelY };
+  });
+}
+
+// The map renders on the maroon hero and on the cream sources page, so the
+// treatment has to hold up on both: warm gradient land, a soft turmeric haze
+// off the coastline for depth, and a gold hairline edge. Nothing here depends
+// on the backdrop being dark or light.
 export default function IndiaMap({ pins, className, showLabels = false }: Props) {
   return (
     <svg
@@ -42,30 +68,89 @@ export default function IndiaMap({ pins, className, showLabels = false }: Props)
       aria-label={`Map of India showing ${pins.map((p) => p.name).join(", ")}`}
       className={className}
     >
+      <defs>
+        <linearGradient id="dhruva-land" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0%" stopColor="var(--cream)" />
+          <stop offset="55%" stopColor="var(--sand)" />
+          <stop offset="100%" stopColor="#eaddc6" />
+        </linearGradient>
+        {/* Blurred copy of the coast, drawn underneath, reads as a warm haze
+            where the land meets the background. */}
+        <filter id="dhruva-haze" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="3.5" />
+        </filter>
+      </defs>
+
       <path
         d={INDIA_PATH}
-        fill="var(--sand)"
+        fill="none"
         stroke="var(--turmeric)"
-        strokeWidth="2"
+        strokeWidth="7"
         strokeLinejoin="round"
+        opacity="0.35"
+        filter="url(#dhruva-haze)"
       />
-      {pins.map((pin) => {
-        const { x, y } = project(pin.lat, pin.lng);
+      <path
+        d={INDIA_PATH}
+        fill="url(#dhruva-land)"
+        stroke="var(--turmeric)"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      {/* Hairline of marigold just inside the coast — catches the light the way
+          zari thread does, and keeps the edge crisp at small sizes. */}
+      <path
+        d={INDIA_PATH}
+        fill="none"
+        stroke="var(--marigold)"
+        strokeWidth="0.6"
+        strokeLinejoin="round"
+        opacity="0.55"
+      />
+
+      {layout(pins, showLabels).map(({ pin, x, y, labelY }) => {
         const dot = (
           <g>
             {pin.active !== false && (
-              <circle cx={x} cy={y} r="9" fill="var(--maroon)" opacity="0.25">
-                <animate attributeName="r" values="6;11;6" dur="2.4s" repeatCount="indefinite" />
+              <circle cx={x} cy={y} r="9" fill="var(--marigold)" opacity="0.3">
+                <animate
+                  attributeName="r"
+                  values="5.5;10.5;5.5"
+                  dur="3.2s"
+                  repeatCount="indefinite"
+                />
+                <animate
+                  attributeName="opacity"
+                  values="0.32;0.06;0.32"
+                  dur="3.2s"
+                  repeatCount="indefinite"
+                />
               </circle>
             )}
-            <circle cx={x} cy={y} r="4.5" fill="var(--maroon)" stroke="var(--cream)" strokeWidth="1.5" />
+            <circle cx={x} cy={y} r="5.6" fill="var(--cream)" />
+            <circle
+              cx={x}
+              cy={y}
+              r="4"
+              fill="var(--maroon)"
+              stroke="var(--marigold)"
+              strokeWidth="1.2"
+            />
             {showLabels && (
+              // paintOrder puts the cream stroke behind the glyphs, giving each
+              // label a halo so it stays readable over land, coast or sea.
               <text
-                x={x + 8}
-                y={y + 4}
+                x={x + 9}
+                y={labelY}
                 fontSize="11"
                 fill="var(--ink)"
                 fontFamily="var(--font-sans)"
+                fontWeight="500"
+                stroke="var(--cream)"
+                strokeWidth="3"
+                paintOrder="stroke"
+                strokeLinejoin="round"
               >
                 {pin.name}
               </text>

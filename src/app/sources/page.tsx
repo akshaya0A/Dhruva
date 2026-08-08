@@ -32,7 +32,7 @@ export default async function SourcesPage() {
             showLabels
             className="w-full max-w-md"
           />
-          <p className="mt-2 text-xs text-ink/50">Stylized map — pin positions use real coordinates.</p>
+          <p className="mt-2 text-xs text-ink/50">Pin positions use real coordinates.</p>
         </div>
 
         <ul className="space-y-4">
