@@ -1,13 +1,20 @@
 import Link from "next/link";
 
-// Stylized outline of India. Pins are placed with a simple equirectangular
-// projection so real latitude/longitude values land in the right region.
+// Outline of India, traced from real coastline and border coordinates and run
+// through the same equirectangular projection as the pins below, so the shape
+// and the workshop markers stay in agreement.
 const INDIA_PATH =
-  "M100,5 L65,30 L70,50 L45,80 L25,115 L12,138 L32,148 L20,157 L50,168 " +
-  "L58,185 L65,215 L79,246 L92,275 L105,294 L128,272 L133,244 L132,217 " +
-  "L153,198 L180,177 L200,159 L210,155 L214,140 L220,118 L240,110 L265,102 " +
-  "L300,90 L292,115 L280,140 L272,152 L260,138 L250,124 L238,120 L226,114 " +
-  "L200,100 L170,92 L140,80 L118,62 L108,35 Z";
+  "M100,5 L93,16 L108,20 L119,31 L131,30 L124,49 L117,62 L140,73 " +
+  "L155,72 L170,82 L190,94 L211,96 L219,102 L221,107 L250,100 L270,99 " +
+  "L284,95 L295,81 L304,92 L299,102 L303,110 L295,120 L281,135 L275,145 " +
+  "L264,153 L256,156 L253,145 L244,138 L242,126 L230,123 L227,114 L215,110 " +
+  "L211,123 L217,132 L210,143 L219,155 L200,160 L199,165 L195,174 L181,180 " +
+  "L173,186 L163,194 L153,205 L142,212 L139,218 L132,225 L131,240 L128,255 " +
+  "L125,266 L119,282 L112,287 L105,294 L100,292 L95,285 L90,275 L88,263 " +
+  "L78,246 L71,227 L65,215 L60,197 L58,184 L57,170 L56,158 L59,152 " +
+  "L52,158 L40,167 L30,167 L21,154 L28,149 L33,145 L19,139 L12,136 " +
+  "L18,132 L30,132 L36,118 L40,97 L59,95 L64,76 L76,65 L75,50 " +
+  "L83,35 L70,28 L69,20 L85,8 Z";
 
 export function project(lat: number, lng: number): { x: number; y: number } {
   return { x: (lng - 67) * 10, y: (37.5 - lat) * 10 };
