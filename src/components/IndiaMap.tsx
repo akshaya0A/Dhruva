@@ -5,6 +5,7 @@ import Link from "next/link";
 // indiaOutline.ts — do not hand-edit the coordinates, and keep the projection
 // in sync with project() below or the pins will drift off the map.
 import { INDIA_PATH } from "./indiaOutline";
+import { INDIA_STATES } from "./indiaStates";
 
 export function project(lat: number, lng: number): { x: number; y: number } {
   return { x: (lng - 67) * 10, y: (37.5 - lat) * 10 };
@@ -22,6 +23,9 @@ type Props = {
   pins: MapPin[];
   className?: string;
   showLabels?: boolean;
+  /** State names to tint, e.g. the states we actually source from. Must match
+   *  Natural Earth spelling — the same strings the Source records use. */
+  highlightStates?: string[];
 };
 
 const LABEL_GAP = 12; // minimum vertical clearance between two labels
@@ -60,7 +64,13 @@ function layout(pins: MapPin[], showLabels: boolean) {
 // treatment has to hold up on both: warm gradient land, a soft turmeric haze
 // off the coastline for depth, and a gold hairline edge. Nothing here depends
 // on the backdrop being dark or light.
-export default function IndiaMap({ pins, className, showLabels = false }: Props) {
+export default function IndiaMap({
+  pins,
+  className,
+  showLabels = false,
+  highlightStates = [],
+}: Props) {
+  const sourced = new Set(highlightStates);
   return (
     <svg
       viewBox="0 0 315 310"
@@ -79,10 +89,20 @@ export default function IndiaMap({ pins, className, showLabels = false }: Props)
         <filter id="dhruva-haze" x="-15%" y="-15%" width="130%" height="130%">
           <feGaussianBlur stdDeviation="3.5" />
         </filter>
+        {/* The outline is ~6KB of path data and five layers below need it, so
+            declare it once and <use> it — repeating the d attribute would add
+            about 24KB to the server-rendered HTML of every page. */}
+        <path id="dhruva-coast" d={INDIA_PATH} />
+        {/* State geometry is 1:50m against a 1:10m coastline, so it can sit a
+            few tenths of a unit past the shore. Clipping to the outline keeps
+            the coast crisp no matter how the two datasets disagree. */}
+        <clipPath id="dhruva-land-clip">
+          <use href="#dhruva-coast" />
+        </clipPath>
       </defs>
 
-      <path
-        d={INDIA_PATH}
+      <use
+        href="#dhruva-coast"
         fill="none"
         stroke="var(--turmeric)"
         strokeWidth="7"
@@ -90,18 +110,35 @@ export default function IndiaMap({ pins, className, showLabels = false }: Props)
         opacity="0.35"
         filter="url(#dhruva-haze)"
       />
-      <path
-        d={INDIA_PATH}
-        fill="url(#dhruva-land)"
+      <use href="#dhruva-coast" fill="url(#dhruva-land)" />
+
+      <g clipPath="url(#dhruva-land-clip)">
+        {INDIA_STATES.map((state) => (
+          <path
+            key={state.name}
+            d={state.d}
+            fill={sourced.has(state.name) ? "var(--marigold)" : "transparent"}
+            fillOpacity={sourced.has(state.name) ? 0.22 : 0}
+            stroke="var(--turmeric)"
+            strokeWidth="0.45"
+            strokeOpacity="0.35"
+            strokeLinejoin="round"
+          />
+        ))}
+      </g>
+
+      {/* Coast drawn last so state lines never cross it. The marigold hairline
+          catches the light the way zari thread does. */}
+      <use
+        href="#dhruva-coast"
+        fill="none"
         stroke="var(--turmeric)"
         strokeWidth="1.6"
         strokeLinejoin="round"
         strokeLinecap="round"
       />
-      {/* Hairline of marigold just inside the coast — catches the light the way
-          zari thread does, and keeps the edge crisp at small sizes. */}
-      <path
-        d={INDIA_PATH}
+      <use
+        href="#dhruva-coast"
         fill="none"
         stroke="var(--marigold)"
         strokeWidth="0.6"

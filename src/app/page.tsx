@@ -45,6 +45,7 @@ export default async function Home() {
           <div className="mx-auto w-full max-w-sm">
             <IndiaMap
               pins={sources.map((s) => ({ name: s.city, lat: s.lat, lng: s.lng }))}
+              highlightStates={sources.map((s) => s.state)}
               className="w-full drop-shadow-lg"
             />
             <p className="mt-2 text-center text-xs text-cream/70">

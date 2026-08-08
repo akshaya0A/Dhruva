@@ -29,6 +29,7 @@ export default async function SourcesPage() {
         <div className="lg:sticky lg:top-24 lg:self-start">
           <IndiaMap
             pins={sources.map((s) => ({ name: s.city, lat: s.lat, lng: s.lng }))}
+            highlightStates={sources.map((s) => s.state)}
             showLabels
             className="w-full max-w-md"
           />
