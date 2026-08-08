@@ -30,14 +30,19 @@ split of where your money goes.
 
 ## Stack
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Prisma + SQLite
-(Postgres-ready) · NextAuth v5 · Stripe · Zod
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Prisma + Postgres ·
+NextAuth v5 · Stripe · Zod
 
 ## Getting started
 
+You need a Postgres database — the same engine used in production, so local
+and deployed behaviour match. Either run one locally
+(`brew install postgresql@16 && brew services start postgresql@16`) or create
+a free hosted one (Neon, Supabase) and use its connection string.
+
 ```bash
 npm install
-cp .env.example .env        # already populated for local dev
+cp .env.example .env        # then paste your DATABASE_URL into it
 npm run db:setup            # migrate + seed (~20 products, 8 sources)
 npm run dev
 ```
@@ -53,9 +58,19 @@ exactly as a paid order would be — the full flow is testable end to end.
 
 ### 1. Database
 
-Switch `prisma/schema.prisma` datasource to `postgresql`, set `DATABASE_URL`
-to your Postgres connection string, then `npx prisma migrate deploy` and
-`npm run seed`.
+Set `DATABASE_URL` to your production Postgres connection string. Migrations
+are applied automatically — `npm run build` runs `prisma migrate deploy`
+before `next build`, so every deploy brings the schema up to date.
+
+Then seed the catalogue **once**:
+
+```bash
+npm run seed
+```
+
+> ⚠️ `npm run seed` is destructive: it deletes all users, orders, products
+> and sources before reinserting the demo catalogue. Run it on first setup
+> only — never against a database holding real orders.
 
 ### 2. Auth
 
@@ -85,6 +100,11 @@ to your Postgres connection string, then `npx prisma migrate deploy` and
 Any Node host works. For Vercel: push to GitHub, import the repo, set the
 environment variables from `.env.example`, done. Set `NEXT_PUBLIC_SITE_URL`
 to your production URL.
+
+Vercel needs no build-command override — `prisma generate` runs from both
+`postinstall` and the `build` script, which covers the case where Vercel
+restores a cached `node_modules` and skips `postinstall`. Without that, the
+deployed app would fail at runtime on a stale Prisma Client.
 
 ## Mobile apps (iOS / Android)
 

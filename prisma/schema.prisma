@@ -2,10 +2,11 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// SQLite for local development. For production, switch provider to
-// "postgresql" and set DATABASE_URL accordingly (see README).
+// Postgres everywhere. Serverless hosts (Vercel) have an ephemeral, read-only
+// filesystem at runtime, so a SQLite file cannot be used there — local dev
+// points DATABASE_URL at a Postgres instance too, so the two match.
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
