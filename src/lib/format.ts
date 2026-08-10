@@ -5,14 +5,26 @@ export function formatMoney(cents: number): string {
   }).format(cents / 100);
 }
 
-export const CATEGORIES = [
-  { slug: "saree", label: "Sarees" },
-  { slug: "kurta", label: "Kurtas" },
-  { slug: "lehenga", label: "Lehengas" },
-  { slug: "dupatta", label: "Dupattas" },
-  { slug: "fabric", label: "Fabrics by the Yard" },
+// Dhruva sells complete sets, never single pieces, so the catalogue is browsed
+// by the occasion a set is for rather than by garment type.
+export const SET_TYPES = [
+  { slug: "bridal", label: "Bridal" },
+  { slug: "festive", label: "Festive" },
+  { slug: "ceremony", label: "Ceremony" },
+  { slug: "everyday", label: "Everyday" },
 ] as const;
 
-export function categoryLabel(slug: string): string {
-  return CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
+export function setTypeLabel(slug: string): string {
+  return SET_TYPES.find((t) => t.slug === slug)?.label ?? slug;
+}
+
+export const PIECE_KINDS = {
+  outfit: "Outfit",
+  dupatta: "Dupatta",
+  bangles: "Bangles",
+  earrings: "Earrings",
+} as const;
+
+export function pieceKindLabel(kind: string): string {
+  return PIECE_KINDS[kind as keyof typeof PIECE_KINDS] ?? kind;
 }

@@ -5,9 +5,21 @@ generator client {
 // Postgres everywhere. Serverless hosts (Vercel) have an ephemeral, read-only
 // filesystem at runtime, so a SQLite file cannot be used there — local dev
 // points DATABASE_URL at a Postgres instance too, so the two match.
+//
+// url       — pooled endpoint, used for ordinary queries.
+// directUrl — unpooled endpoint, used for migrations only.
+//
+// Migrations must not go through a transaction pooler. Prisma takes a
+// session-scoped advisory lock (72707369) before migrating; on a pooled
+// connection that lock can be stranded on an idle backend when the migrate
+// process exits, and every later migration then fails with P1002 after
+// timing out waiting for it. That wedges deploys, since the build runs
+// `prisma migrate deploy`. On Neon the direct host is the pooled one with
+// `-pooler` removed.
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
@@ -20,40 +32,66 @@ model User {
   orders       Order[]
 }
 
-// A partner store or artisan cooperative in India.
+// A partner store or artisan cooperative in India. Some weave cloth, others
+// make the bangles and earrings that complete a set.
 model Source {
-  id        String    @id @default(cuid())
-  slug      String    @unique
-  name      String
-  city      String
-  state     String
-  lat       Float
-  lng       Float
-  story     String
-  craft     String
-  since     Int
-  products  Product[]
+  id       String     @id @default(cuid())
+  slug     String     @unique
+  name     String
+  city     String
+  state    String
+  lat      Float
+  lng      Float
+  story    String
+  craft    String
+  discipline String   @default("textile") // textile | jewellery
+  since    Int
+  products Product[] // sets this workshop leads (it made the garment)
+  pieces   SetPiece[] // individual pieces it made, across any set
 }
 
+// A complete outfit set: the garment plus the bangles and earrings that match
+// it. Dhruva does not sell pieces separately — the set is the unit of sale, so
+// this is still what an OrderItem points at.
 model Product {
   id            String      @id @default(cuid())
   slug          String      @unique
   name          String
-  category      String // saree | kurta | lehenga | fabric | dupatta
-  fabric        String
-  technique     String
-  region        String
+  setType       String // bridal | festive | ceremony | everyday
+  region        String // lead workshop's region, denormalised for cards and cart
   priceCents    Int
   description   String
   journey       String // JSON: supply-chain steps
-  costBreakdown String // JSON: artisan/shipping/margin shares
+  costBreakdown String // JSON: { logisticsCents, marginCents } — artisan pay lives on each piece
   imageHue      Int // deterministic placeholder art hue
   motif         String // paisley | blockprint | ikat | temple | bandhani
   inStock       Int         @default(10)
   createdAt     DateTime    @default(now())
+  // The workshop that made the garment. Accessory makers hang off SetPiece.
   source        Source      @relation(fields: [sourceId], references: [id])
   sourceId      String
+  pieces        SetPiece[]
   orderItems    OrderItem[]
+}
+
+// One item inside a set. Each carries its own maker and its own share of what
+// the artisans were paid, so the price split can be published per workshop
+// rather than as a single lump.
+model SetPiece {
+  id           String  @id @default(cuid())
+  product      Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId    String
+  kind         String // outfit | bangles | earrings | dupatta
+  name         String
+  material     String
+  technique    String
+  detail       String
+  artisanCents Int // what this piece's maker received
+  position     Int // display order within the set
+  source       Source  @relation(fields: [sourceId], references: [id])
+  sourceId     String
+
+  @@index([productId])
 }
 
 model Order {

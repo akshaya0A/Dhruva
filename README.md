@@ -58,9 +58,20 @@ exactly as a paid order would be — the full flow is testable end to end.
 
 ### 1. Database
 
-Set `DATABASE_URL` to your production Postgres connection string. Migrations
-are applied automatically — `npm run build` runs `prisma migrate deploy`
-before `next build`, so every deploy brings the schema up to date.
+Set **two** variables, both pointing at the same database:
+
+- `DATABASE_URL` — the **pooled** endpoint, used for ordinary queries.
+- `DIRECT_URL` — the **unpooled** endpoint, used for migrations. On Neon this
+  is the same string with `-pooler` removed from the host.
+
+Both are required. Prisma takes a session-scoped advisory lock before
+migrating; through a transaction pooler that lock can be stranded on an idle
+backend, and every later migration then fails with `P1002`. Because the build
+runs `prisma migrate deploy`, a stranded lock breaks deploys until the holding
+backend is terminated.
+
+Migrations are applied automatically — `npm run build` runs `prisma migrate
+deploy` before `next build`, so every deploy brings the schema up to date.
 
 Then seed the catalogue **once**:
 

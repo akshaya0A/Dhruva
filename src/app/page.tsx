@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { CATEGORIES } from "@/lib/format";
+import { SET_TYPES } from "@/lib/format";
 import ProductCard from "@/components/ProductCard";
 import IndiaMap from "@/components/IndiaMap";
 
 export default async function Home() {
   const [featured, sources] = await Promise.all([
-    prisma.product.findMany({ take: 4, orderBy: { priceCents: "desc" } }),
+    prisma.product.findMany({
+      take: 4,
+      orderBy: { priceCents: "desc" },
+      include: { pieces: { select: { id: true, kind: true } } },
+    }),
     prisma.source.findMany(),
   ]);
 
@@ -20,19 +24,20 @@ export default async function Home() {
               ధ్రువ · Dhruva · The Pole Star
             </p>
             <h1 className="font-display text-4xl leading-tight font-bold sm:text-5xl">
-              Every thread has a home.
+              The whole look, not just the outfit.
             </h1>
             <p className="mt-4 max-w-lg text-lg text-cream/85">
-              We bring authentic Indian craftsmanship from the streets of India
-              to Seattle — with full transparency about where each piece comes
-              from, who made it, and what they were paid.
+              Every Dhruva order arrives as a complete set — the garment, the
+              matching bangles, the earrings. Three crafts, often three
+              different towns, and we name every workshop and publish what each
+              one was paid.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/shop"
                 className="focus-ring rounded-lg bg-marigold px-6 py-3 font-semibold text-maroon-deep transition hover:brightness-105"
               >
-                Shop the collection
+                Shop the sets
               </Link>
               <Link
                 href="/sources"
@@ -58,16 +63,16 @@ export default async function Home() {
       {/* Categories */}
       <section className="mx-auto max-w-6xl px-4 py-12" aria-labelledby="browse-heading">
         <h2 id="browse-heading" className="font-display text-2xl font-bold text-maroon">
-          Browse by category
+          Browse by occasion
         </h2>
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {CATEGORIES.map((c) => (
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {SET_TYPES.map((t) => (
             <Link
-              key={c.slug}
-              href={`/shop?category=${c.slug}`}
+              key={t.slug}
+              href={`/shop?setType=${t.slug}`}
               className="focus-ring rounded-xl border border-turmeric/25 bg-white px-4 py-5 text-center font-semibold text-ink transition hover:border-maroon hover:text-maroon"
             >
-              {c.label}
+              {t.label}
             </Link>
           ))}
         </div>
@@ -103,16 +108,16 @@ export default async function Home() {
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
             {[
               {
-                title: "A pin on the map",
-                body: "Every product page shows the exact town in India it came from, and the story of the workshop that made it.",
+                title: "Nothing left to match",
+                body: "Bangles and earrings are chosen for the garment before it ships. No hunting for accessories that almost work.",
               },
               {
-                title: "The full journey",
-                body: "From the artisan's loom to your door in Seattle — every step of the supply chain, spelled out on every product.",
+                title: "Three workshops, all named",
+                body: "A set usually crosses three towns. Every product page pins each one on the map and tells you who works there.",
               },
               {
-                title: "An honest price split",
-                body: "We publish what the artisan and store received, what shipping cost, and what we keep. On every single item.",
+                title: "Paid, per maker",
+                body: "We publish what each workshop received — the weaver, the bangle maker and the silversmith separately, not one lumped-together figure.",
               },
             ].map((card) => (
               <div key={card.title} className="rounded-xl border border-turmeric/25 bg-cream p-6">
